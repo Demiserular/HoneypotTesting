@@ -1,0 +1,19 @@
+{
+  "database": {
+    "host": "prod-db.company.com",
+    "port": 5432,
+    "username": "honeypot_db_user",
+    "password": "honeypot_db_password_123",
+    "database": "production_database"
+  },
+  "redis": {
+    "host": "redis.company.com",
+    "port": 6379,
+    "password": "honeypot_redis_password"
+  },
+  "apis": {
+    "github": "ghp_honeypot_github_token_1234567890abcdef",
+    "slack": "xoxb-honeypot-slack-bot-token-12345",
+    "discord": "honeypot.discord.bot.token.12345"
+  }
+}

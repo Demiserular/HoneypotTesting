@@ -1,0 +1,19 @@
+version: '3.8'
+services:
+  app:
+    build: .
+    environment:
+      - DATABASE_URL=postgresql://honeypot:password123@db:5432/app
+      - REDIS_URL=redis://honeypot:redispass@redis:6379
+      - API_KEY=honeypot_api_key_12345
+    ports:
+      - "3000:3000"
+  
+  db:
+    image: postgres:13
+    environment:
+      - POSTGRES_USER=honeypot
+      - POSTGRES_PASSWORD=super_secret_db_password
+      - POSTGRES_DB=app
+    ports:
+      - "5432:5432"
