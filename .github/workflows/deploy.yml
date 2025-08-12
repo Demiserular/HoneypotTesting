@@ -1,0 +1,37 @@
+# GitHub Actions Workflow (CI/CD secrets)
+name: Deploy to Production
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    env:
+      # Environment variables with secrets (bad practice, perfect for honeypots)
+      AWS_ACCESS_KEY_ID: AKIAIOSFODNN7EXAMPLE
+      AWS_SECRET_ACCESS_KEY: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+      DATABASE_URL: postgresql://github_actions:github_db_password_123@prod-db.company.com:5432/prod
+      STRIPE_SECRET_KEY: sk_live_github_actions_stripe_key_123456789
+      DOCKER_PASSWORD: github_docker_password_123
+      
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Deploy to AWS
+      run: |
+        echo "Deploying with AWS credentials..."
+        echo "Access Key: $AWS_ACCESS_KEY_ID"
+        # This would normally use secrets, but we're exposing them for honeypot purposes
+        
+    - name: Update Database
+      run: |
+        echo "Connecting to database..."
+        echo "Database URL: $DATABASE_URL"
+        
+    - name: Process Payments
+      run: |
+        echo "Processing with Stripe..."
+        echo "Stripe Key: $STRIPE_SECRET_KEY"
